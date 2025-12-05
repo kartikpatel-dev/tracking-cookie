@@ -1,0 +1,24 @@
+<?php
+// app/Http/Controllers/CustomerPageController.php
+
+namespace App\Http\Controllers;
+
+use App\Models\Page; // Assuming you have a Page model
+use Inertia\Inertia;
+
+class CustomerPageController extends Controller
+{
+    public function show(Page $page)
+    {
+        // Get tracking codes for the page owner
+        $trackingCodes = $page->user->trackingCodes()
+            ->where('is_active', true)
+            ->get(['script'])
+            ->toArray();
+        
+        return Inertia::render('Customer/Page', [
+            'page' => $page,
+            'trackingCodes' => $trackingCodes,
+        ]);
+    }
+}
