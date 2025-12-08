@@ -27,7 +27,7 @@ export default function CookieConsentProvider({
     const [shouldLoadScripts, setShouldLoadScripts] = useState(false);
 
     useEffect(() => {
-        const consent = localStorage.getItem('cookie_consent');
+        const consent = localStorage.getItem('cookie_consent_v1');
         const expiry = localStorage.getItem('cookie_consent_expiry');
         
         if (consent && expiry) {
@@ -36,7 +36,7 @@ export default function CookieConsentProvider({
                 setHasConsent(consent === 'accepted');
                 setShouldLoadScripts(consent === 'accepted');
             } else {
-                localStorage.removeItem('cookie_consent');
+                localStorage.removeItem('cookie_consent_v1');
                 localStorage.removeItem('cookie_consent_expiry');
             }
         }

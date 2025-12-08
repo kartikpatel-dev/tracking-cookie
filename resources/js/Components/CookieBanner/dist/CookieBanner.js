@@ -8,13 +8,13 @@ function CookieBanner(_a) {
     var onAccept = _a.onAccept, onReject = _a.onReject;
     var _b = react_1.useState(false), isVisible = _b[0], setIsVisible = _b[1];
     react_1.useEffect(function () {
-        var hasMadeChoice = localStorage.getItem('cookie_consent');
+        var hasMadeChoice = localStorage.getItem('cookie_consent_v1');
         var choiceExpiry = localStorage.getItem('cookie_consent_expiry');
         // Check if choice has expired (30 days)
         if (choiceExpiry) {
             var expiryDate = new Date(choiceExpiry);
             if (expiryDate < new Date()) {
-                localStorage.removeItem('cookie_consent');
+                localStorage.removeItem('cookie_consent_v1');
                 localStorage.removeItem('cookie_consent_expiry');
                 setIsVisible(true);
                 return;
@@ -27,7 +27,7 @@ function CookieBanner(_a) {
     var handleAccept = function () {
         var expiryDate = new Date();
         expiryDate.setDate(expiryDate.getDate() + 30);
-        localStorage.setItem('cookie_consent', 'accepted');
+        localStorage.setItem('cookie_consent_v1', 'accepted');
         localStorage.setItem('cookie_consent_expiry', expiryDate.toISOString());
         setIsVisible(false);
         onAccept();
@@ -35,7 +35,7 @@ function CookieBanner(_a) {
     var handleReject = function () {
         var expiryDate = new Date();
         expiryDate.setDate(expiryDate.getDate() + 30);
-        localStorage.setItem('cookie_consent', 'rejected');
+        localStorage.setItem('cookie_consent_v1', 'rejected');
         localStorage.setItem('cookie_consent_expiry', expiryDate.toISOString());
         setIsVisible(false);
         onReject();

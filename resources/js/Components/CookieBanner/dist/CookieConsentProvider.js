@@ -14,7 +14,7 @@ function CookieConsentProvider(_a) {
     var _b = react_1.useState(null), hasConsent = _b[0], setHasConsent = _b[1];
     var _c = react_1.useState(false), shouldLoadScripts = _c[0], setShouldLoadScripts = _c[1];
     react_1.useEffect(function () {
-        var consent = localStorage.getItem('cookie_consent');
+        var consent = localStorage.getItem('cookie_consent_v1');
         var expiry = localStorage.getItem('cookie_consent_expiry');
         if (consent && expiry) {
             var expiryDate = new Date(expiry);
@@ -23,7 +23,7 @@ function CookieConsentProvider(_a) {
                 setShouldLoadScripts(consent === 'accepted');
             }
             else {
-                localStorage.removeItem('cookie_consent');
+                localStorage.removeItem('cookie_consent_v1');
                 localStorage.removeItem('cookie_consent_expiry');
             }
         }

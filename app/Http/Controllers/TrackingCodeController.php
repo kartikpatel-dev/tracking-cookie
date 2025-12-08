@@ -27,7 +27,7 @@ class TrackingCodeController extends Controller
     // {
     //     $data = $request->validate([
     //         'name'   => ['required', 'string', 'max:255'],
-    //         'script' => ['required', 'string'],
+    //         'script_code' => ['required', 'string'],
     //         'is_active' => ['boolean'],
     //     ]);
 
@@ -45,7 +45,7 @@ class TrackingCodeController extends Controller
     {
         $data = $request->validate([
             'name'      => ['required', 'string', 'max:255'],
-            'script'    => ['required', 'string'],
+            'script_code'    => ['required', 'string'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
@@ -67,7 +67,7 @@ class TrackingCodeController extends Controller
         $this->authorize('update', $trackingCode); // optional
 
         return Inertia::render('Settings/TrackingCodes/Edit', [
-            'trackingCode' => $trackingCode->only('id', 'name', 'script', 'is_active'),
+            'trackingCode' => $trackingCode->only('id', 'name', 'script_code', 'is_active'),
         ]);
     }
 
@@ -77,7 +77,7 @@ class TrackingCodeController extends Controller
 
         $data = $request->validate([
             'name'   => ['required', 'string', 'max:255'],
-            'script' => ['required', 'string'],
+            'script_code' => ['required', 'string'],
             'is_active' => ['boolean'],
         ]);
 

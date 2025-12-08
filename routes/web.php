@@ -55,7 +55,11 @@ Route::prefix('customer')->group(function () {
         if ($user) {
             $trackingCodes = TrackingCode::where('user_id', $user->id)
                 ->where('is_active', true)
+<<<<<<< HEAD
                 ->get(['id', 'name', 'script']);
+=======
+                ->get(['id', 'name', 'script_code']);
+>>>>>>> f2cf604 (latest some file missing to upload)
         }
 
         return Inertia::render('Customer/TestPage', [

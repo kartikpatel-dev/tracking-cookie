@@ -8,7 +8,7 @@ var react_2 = require("@tolgee/react");
 function CookieBanner() {
     var _a = react_1.useState(false), isVisible = _a[0], setIsVisible = _a[1];
     react_1.useEffect(function () {
-        var consent = localStorage.getItem("cookie_consent");
+        var consent = localStorage.getItem("cookie_consent_v1");
         var consentDate = localStorage.getItem("cookie_consent_date");
         // Check if consent exists and is less than 30 days old
         if (consent && consentDate) {
@@ -26,13 +26,13 @@ function CookieBanner() {
         }
     }, []);
     var handleAccept = function () {
-        localStorage.setItem("cookie_consent", "accepted");
+        localStorage.setItem("cookie_consent_v1", "accepted");
         localStorage.setItem("cookie_consent_date", new Date().toISOString());
         setIsVisible(false);
         window.dispatchEvent(new Event("cookieConsentChanged"));
     };
     var handleReject = function () {
-        localStorage.setItem("cookie_consent", "rejected");
+        localStorage.setItem("cookie_consent_v1", "rejected");
         localStorage.setItem("cookie_consent_date", new Date().toISOString());
         setIsVisible(false);
         window.dispatchEvent(new Event("cookieConsentChanged"));
